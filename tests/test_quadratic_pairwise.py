@@ -1,6 +1,6 @@
 import pytest
 from allpairspy import AllPairs
-from src.quadratic import solve_quadratic
+from app.quadratic import solve_quadratic
 
 # Possible values for each input
 parameters = [

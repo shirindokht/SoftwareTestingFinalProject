@@ -1,5 +1,5 @@
 import pytest
-from src.quadratic import solve_quadratic
+from app.quadratic import solve_quadratic
 
 
 @pytest.mark.parametrize(

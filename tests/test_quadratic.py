@@ -1,4 +1,4 @@
-from src.quadratic import solve_quadratic
+from app.quadratic import solve_quadratic
 
 
 def test_two_real_roots():

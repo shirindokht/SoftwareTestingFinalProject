@@ -1,7 +1,7 @@
 import calendar
 import pytest
 from allpairspy import AllPairs
-from src.date_converter import convert_date
+from app.date_converter import convert_date
 
 # Different years, months, and days
 parameters = [

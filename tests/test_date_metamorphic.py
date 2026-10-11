@@ -1,5 +1,5 @@
 import pytest
-from src.date_converter import convert_date
+from app.date_converter import convert_date
 
 
 @pytest.mark.parametrize(
