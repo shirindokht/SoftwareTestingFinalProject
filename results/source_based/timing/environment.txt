@@ -1,0 +1,17 @@
+Architecture: arm64
+Kernel: Darwin 25.5.0
+Python: CPython 3.13.5
+Logical CPUs visible to Python: 10
+ProductName:		macOS
+ProductVersion:		26.5.2
+BuildVersion:		25F84
+Model Name: MacBook Air
+Model Identifier: Mac16,13
+Chip: Apple M4
+Total Number of Cores: 10 (4 Performance and 6 Efficiency)
+Memory: 16 GB
+pytest: 9.1.1
+allpairspy: 2.5.1
+pytest-cov: 7.1.0
+coverage: 7.16.2
+mutmut: 3.8.0

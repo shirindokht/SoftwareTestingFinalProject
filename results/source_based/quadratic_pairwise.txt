@@ -1,0 +1,13 @@
+$ .venv/bin/python -m pytest -q -r xXfEs tests/test_quadratic_pairwise.py -k 'not test_selected_parameter_pairs_are_covered' --cov=app.quadratic --cov-branch --cov-report=term-missing --cov-report=json:results/source_based/quadratic_pairwise.json
+
+.........                                                                [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.5-final-0 _______________
+
+Name               Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------
+app/quadratic.py      37      4     16      4    85%   10, 43, 56, 59
+--------------------------------------------------------------
+TOTAL                 37      4     16      4    85%
+Coverage JSON written to file results/source_based/quadratic_pairwise.json
+9 passed, 1 deselected in 0.03s

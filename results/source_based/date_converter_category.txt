@@ -1,0 +1,13 @@
+$ .venv/bin/python -m pytest -q -r xXfEs tests/test_date_category.py --cov=app.date_converter --cov-branch --cov-report=term-missing --cov-report=json:results/source_based/date_converter_category.json
+
+...........................                                              [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.5-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+app/date_converter.py      12      0      4      0   100%
+-------------------------------------------------------------------
+TOTAL                      12      0      4      0   100%
+Coverage JSON written to file results/source_based/date_converter_category.json
+27 passed in 0.04s
