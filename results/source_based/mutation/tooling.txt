@@ -1,0 +1,18 @@
+Python 3.13.5
+python -m mutmut, version 3.8.0
+Usage: python -m mutmut run [OPTIONS] [MUTANT_NAMES]...
+
+Options:
+  --max-children INTEGER
+  --help                  Show this message and exit.
+Usage: python -m mutmut results [OPTIONS]
+
+Options:
+  --all BOOLEAN
+  --help         Show this message and exit.
+
+Repository Mutmut configuration
+[tool.mutmut]
+source_paths = ["app/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+Verified in installed configuration.py: source_paths, mutate_only_covered_lines, pytest_add_cli_args, pytest_add_cli_args_test_selection. Default timeout_multiplier 15.0, timeout_constant 1.0, process_isolation fork. Worker limit 4.

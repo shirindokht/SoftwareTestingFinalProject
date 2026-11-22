@@ -1,0 +1,19 @@
+$ .venv/bin/python -m pytest -q -r xXfEs tests/ --cov=app --cov-branch --cov-report=term-missing --cov-report=json:results/source_based/complete.json
+
+.....................................................................xxx [ 59%]
+.................................................                        [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.5-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+app/date_converter.py      12      0      4      0   100%
+app/quadratic.py           37      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      49      0     20      0   100%
+Coverage JSON written to file results/source_based/complete.json
+=========================== short test summary info ============================
+XFAIL tests/test_quadratic.py::test_zero_constant_mathematical_roots[-5-expected0] - Java's precision guard rejects solvable quadratics with c == 0
+XFAIL tests/test_quadratic.py::test_zero_constant_mathematical_roots[0-expected1] - Java's precision guard rejects solvable quadratics with c == 0
+XFAIL tests/test_quadratic.py::test_tiny_discriminant_mathematical_roots - Java's absolute Newton stopping threshold loses relative accuracy
+118 passed, 3 xfailed in 0.10s

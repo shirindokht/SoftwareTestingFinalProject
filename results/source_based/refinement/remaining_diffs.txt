@@ -1,0 +1,78 @@
+# app.quadratic.x_solve_quadratic__mutmut_17: timeout
+--- app/quadratic.py
++++ app/quadratic.py
+@@ -9,7 +9,7 @@
+     discriminant = b_squared - 4 * a * c
+ 
+     # Preserve the source precision guard, including its rejection of c == 0.
+-    if not math.isfinite(discriminant) or discriminant == b_squared:
++    if not math.isfinite(discriminant) and discriminant == b_squared:
+         raise NotEnoughPrecisionError("Insufficient numerical precision")
+ 
+     if discriminant < 0:
+
+# app.quadratic.x_solve_quadratic__mutmut_18: timeout
+--- app/quadratic.py
++++ app/quadratic.py
+@@ -9,7 +9,7 @@
+     discriminant = b_squared - 4 * a * c
+ 
+     # Preserve the source precision guard, including its rejection of c == 0.
+-    if not math.isfinite(discriminant) or discriminant == b_squared:
++    if math.isfinite(discriminant) or discriminant == b_squared:
+         raise NotEnoughPrecisionError("Insufficient numerical precision")
+ 
+     if discriminant < 0:
+
+# app.quadratic.x_sqrt_by_newton__mutmut_15: timeout
+--- app/quadratic.py
++++ app/quadratic.py
+@@ -7,7 +7,7 @@
+     while True:
+         updated = (estimate + value / estimate) / 2
+ 
+-        if estimate - updated < 1e-8:
++        if estimate + updated < 1e-8:
+             return updated
+ 
+         estimate = updated
+
+# app.quadratic.x_sqrt_by_newton__mutmut_16: survived
+--- app/quadratic.py
++++ app/quadratic.py
+@@ -7,7 +7,7 @@
+     while True:
+         updated = (estimate + value / estimate) / 2
+ 
+-        if estimate - updated < 1e-8:
++        if estimate - updated <= 1e-8:
+             return updated
+ 
+         estimate = updated
+
+# app.quadratic.x_sqrt_by_newton__mutmut_5: survived
+--- app/quadratic.py
++++ app/quadratic.py
+@@ -2,7 +2,7 @@
+     if value == 0:
+         return 0.0
+ 
+-    estimate = (1 + value) / 2
++    estimate = (1 + value) * 2
+ 
+     while True:
+         updated = (estimate + value / estimate) / 2
+
+# app.quadratic.x_sqrt_by_newton__mutmut_7: survived
+--- app/quadratic.py
++++ app/quadratic.py
+@@ -2,7 +2,7 @@
+     if value == 0:
+         return 0.0
+ 
+-    estimate = (1 + value) / 2
++    estimate = (2 + value) / 2
+ 
+     while True:
+         updated = (estimate + value / estimate) / 2
+

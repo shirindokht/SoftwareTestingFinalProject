@@ -1,0 +1,87 @@
+{
+    "tests_by_mangled_function_name": {
+        "app.date_converter.x_convert_date": [
+            "tests/test_date_pairwise.py::test_date_pairwise[2025-04-28]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2024-12-30]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2025-02-30]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2000-02-31]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2025-12-31]",
+            "tests/test_date_pairwise.py::test_date_pairwise[1900-12-28]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2025-02-29]",
+            "tests/test_date_pairwise.py::test_date_pairwise[1900-04-31]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2000-04-30]",
+            "tests/test_date_pairwise.py::test_date_pairwise[1900-02-30]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2000-02-28]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2024-02-31]",
+            "tests/test_date_pairwise.py::test_date_pairwise[1900-02-29]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2024-04-29]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2024-02-28]",
+            "tests/test_date_pairwise.py::test_date_pairwise[2000-12-29]"
+        ],
+        "app.quadratic.x_solve_quadratic": [
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1--2-0]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1-2-0]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1-0--3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1--2--3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1-2-3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[0--2-3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[0-0-0]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1-0-3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[0-2--3]"
+        ],
+        "app.quadratic.x_sqrt_by_newton": [
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1-0--3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1-2-3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1-0-3]",
+            "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1--2--3]"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_date_pairwise.py::test_date_pairwise[2024-02-28]": 0.004375290940515697,
+        "tests/test_date_pairwise.py::test_date_pairwise[2025-04-28]": 5.233404226601124e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[1900-12-28]": 4.87080542370677e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2000-12-29]": 4.02920413762331e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2000-04-30]": 6.13329466432333e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[1900-02-30]": 0.0001287920167669654,
+        "tests/test_date_pairwise.py::test_date_pairwise[2025-02-29]": 5.874992348253727e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2024-12-30]": 4.1874940507113934e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2024-04-29]": 4.0665967389941216e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2025-12-31]": 3.8209022022783756e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[1900-04-31]": 4.7625042498111725e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2000-02-31]": 4.6791043132543564e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2000-02-28]": 3.941706381738186e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[1900-02-29]": 4.583399277180433e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2025-02-30]": 4.491698928177357e-05,
+        "tests/test_date_pairwise.py::test_date_pairwise[2024-02-31]": 4.724995233118534e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[0-0-0]": 5.679100286215544e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1-2-0]": 3.841705620288849e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1--2-0]": 4.054198507219553e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1-2-3]": 9.26250359043479e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1-0-3]": 4.4625019654631615e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[0--2-3]": 3.766699228435755e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[0-2--3]": 3.745791036635637e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[1--2--3]": 4.125002305954695e-05,
+        "tests/test_quadratic_pairwise.py::test_quadratic_pairwise[-1-0--3]": 4.062510561197996e-05
+    },
+    "stats_time": 0.08985599999999999,
+    "function_hashes": {
+        "app.date_converter.x_convert_date": "c04557f212a7",
+        "app.quadratic.x_sqrt_by_newton": "938789305e55",
+        "app.quadratic.x_solve_quadratic": "34a985958a9a"
+    },
+    "function_dependencies": {
+        "app.quadratic.x_sqrt_by_newton": [
+            "app.quadratic.x_solve_quadratic"
+        ]
+    },
+    "config_fingerprint": {
+        "test_execution": "7458e8831276",
+        "test_selection": "494d282abb22",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "4d127e3c5adf"
+    },
+    "git_commit": null
+}

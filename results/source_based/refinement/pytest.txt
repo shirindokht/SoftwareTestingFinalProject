@@ -1,0 +1,7 @@
+.....................................................................xxx [ 56%]
+........................................................                 [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_quadratic.py::test_zero_constant_mathematical_roots[-5-expected0] - Java's precision guard rejects solvable quadratics with c == 0
+XFAIL tests/test_quadratic.py::test_zero_constant_mathematical_roots[0-expected1] - Java's precision guard rejects solvable quadratics with c == 0
+XFAIL tests/test_quadratic.py::test_tiny_discriminant_mathematical_roots - Java's absolute Newton stopping threshold loses relative accuracy
+125 passed, 3 xfailed in 0.06s
