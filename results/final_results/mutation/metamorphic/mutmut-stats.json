@@ -1,0 +1,119 @@
+{
+    "tests_by_mangled_function_name": {
+        "app.date_converter.x_convert_date": [
+            "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[out-of-leap-day]",
+            "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[within-month]",
+            "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[year-rollover]",
+            "tests/test_date_metamorphic.py::test_month_replacement_preserves_day_and_year[leap-february-to-march]",
+            "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[low-year]",
+            "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[century-leap-day]",
+            "tests/test_date_metamorphic.py::test_month_replacement_preserves_day_and_year[january-to-december]",
+            "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[into-leap-day]",
+            "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[month-rollover]",
+            "tests/test_date_metamorphic.py::test_month_replacement_preserves_day_and_year[february-to-april]",
+            "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[common-century]",
+            "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[back-across-common-century-february]",
+            "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[year-end]"
+        ],
+        "app.quadratic.x_sqrt_by_newton": [
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real--2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real-2]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[complex]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[complex]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient--2]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[distinct-real]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[zero-middle-coefficient]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real--2]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[repeated-real]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex--2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real-2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[repeated-real]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[distinct-real]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[zero-middle-coefficient]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex-2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient-2]"
+        ],
+        "app.quadratic.x_solve_quadratic": [
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real--2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real-2]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[complex]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[complex]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient--2]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[distinct-real]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[zero-middle-coefficient]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real--2]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[repeated-real]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex--2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real-2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex-0.5]",
+            "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[repeated-real]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[distinct-real]",
+            "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[zero-middle-coefficient]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex-2]",
+            "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient-2]"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[back-across-common-century-february]": 0.01015441701747477,
+        "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[into-leap-day]": 0.00012874999083578587,
+        "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[month-rollover]": 0.00010875007137656212,
+        "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[out-of-leap-day]": 0.00010354199912399054,
+        "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[within-month]": 0.00010329089127480984,
+        "tests/test_date_metamorphic.py::test_day_shift_preserves_calendar_distance[year-rollover]": 9.970797691494226e-05,
+        "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[century-leap-day]": 9.891600348055363e-05,
+        "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[common-century]": 9.012501686811447e-05,
+        "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[low-year]": 9.258405771106482e-05,
+        "tests/test_date_metamorphic.py::test_gregorian_cycle_preserves_day_and_month[year-end]": 9.104202035814524e-05,
+        "tests/test_date_metamorphic.py::test_month_replacement_preserves_day_and_year[february-to-april]": 9.516696445643902e-05,
+        "tests/test_date_metamorphic.py::test_month_replacement_preserves_day_and_year[january-to-december]": 9.14169941097498e-05,
+        "tests/test_date_metamorphic.py::test_month_replacement_preserves_day_and_year[leap-february-to-march]": 9.91250853985548e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex--2]": 0.00021462503354996443,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex-0.5]": 0.00010270904749631882,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[complex-2]": 9.541690815240145e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real--2]": 9.324995335191488e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real-0.5]": 9.091699030250311e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[distinct-real-2]": 9.091699030250311e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real--2]": 8.73330282047391e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real-0.5]": 8.825003169476986e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[repeated-real-2]": 8.633302059024572e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient--2]": 0.000106374965980649,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient-0.5]": 9.04579646885395e-05,
+        "tests/test_quadratic_metamorphic.py::test_coefficient_scaling_preserves_roots[zero-middle-coefficient-2]": 8.595804683864117e-05,
+        "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[complex]": 0.00010850001126527786,
+        "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[distinct-real]": 9.820796549320221e-05,
+        "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[repeated-real]": 8.612498641014099e-05,
+        "tests/test_quadratic_metamorphic.py::test_reversing_coefficients_reciprocates_roots[zero-middle-coefficient]": 9.591598063707352e-05,
+        "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[complex]": 0.00010204198770225048,
+        "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[distinct-real]": 8.462497498840094e-05,
+        "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[repeated-real]": 8.649996016174555e-05,
+        "tests/test_quadratic_metamorphic.py::test_variable_reflection_negates_roots[zero-middle-coefficient]": 9.695906192064285e-05
+    },
+    "stats_time": 0.19091299999999994,
+    "function_hashes": {
+        "app.date_converter.x_convert_date": "c04557f212a7",
+        "app.quadratic.x_sqrt_by_newton": "938789305e55",
+        "app.quadratic.x_solve_quadratic": "34a985958a9a"
+    },
+    "function_dependencies": {
+        "app.quadratic.x_sqrt_by_newton": [
+            "app.quadratic.x_solve_quadratic"
+        ]
+    },
+    "config_fingerprint": {
+        "test_execution": "48e716dfeb0e",
+        "test_selection": "379515808880",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "d2f9a5501e4c"
+    },
+    "git_commit": null
+}

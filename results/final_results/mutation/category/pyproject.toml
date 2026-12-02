@@ -1,0 +1,6 @@
+[tool.mutmut]
+source_paths = ["app/"]
+mutate_only_covered_lines = false
+also_copy = ["fixed_mutation_order.py"]
+pytest_add_cli_args = ["-k", "not (test_selected_parameter_pairs_are_covered or test_zero_constant_mathematical_roots or test_tiny_discriminant_mathematical_roots)", "-p", "fixed_mutation_order"]
+pytest_add_cli_args_test_selection = ["tests/test_date_category.py", "tests/test_quadratic_category.py"]

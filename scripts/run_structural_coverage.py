@@ -1,5 +1,6 @@
 """Run independent pytest-cov experiments and write their measured results."""
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -9,19 +10,21 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-from experiment_test_selection import BASELINE_TEST_FILES
+from experiment_test_selection import (
+    BASELINE_TEST_FILES, DATE_METAMORPHIC_FILE, REFINED_TEST_FILES, verify_date_metamorphic,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = Path("results/source_based")
 VERIFICATION = "test_selected_parameter_pairs_are_covered"
 
 
-def run(slug, selection, temporary, target=None):
+def run(output, slug, selection, temporary, target=None):
+    junit = output / f"{slug}.xml"
     command = [
         sys.executable, "-m", "pytest", "-q", "-r", "xXfEs",
-        *selection, "--junitxml", str(temporary / "outcomes.xml"),
+        *selection, "--junitxml", str(junit),
     ]
-    report = OUTPUT / f"{slug}.json"
+    report = output / f"{slug}.json"
     if target:
         command.extend([
             f"--cov={target}", "--cov-branch", "--cov-report=term-missing",
@@ -36,15 +39,21 @@ def run(slug, selection, temporary, target=None):
     junit_option = command.index("--junitxml")
     log_command = command[:junit_option] + command[junit_option + 2:]
     display_command = [".venv/bin/python", *log_command[1:]]
-    (ROOT / OUTPUT / f"{slug}.txt").write_text(
+    (output / f"{slug}.txt").write_text(
         f"$ {shlex.join(display_command)}\n\n{result.stdout}"
     )
     print(f"{slug}: pytest exit {result.returncode}")
-    if result.returncode not in (0, 1):
-        result.check_returncode()
+    result.check_returncode()
 
     passed = xfailed = failed = skipped = 0
-    cases = ET.parse(temporary / "outcomes.xml").iter("testcase")
+    cases = list(ET.parse(junit).iter("testcase"))
+    if DATE_METAMORPHIC_FILE in selection:
+        verify_date_metamorphic(
+            f"{DATE_METAMORPHIC_FILE}::{case.get('name')}"
+            for case in cases
+            if case.get("classname") == "tests.test_date_metamorphic"
+            and all(case.find(tag) is None for tag in ("failure", "error", "skipped"))
+        )
     for case in cases:
         skip = case.find("skipped")
         if case.find("failure") is not None or case.find("error") is not None:
@@ -55,7 +64,7 @@ def run(slug, selection, temporary, target=None):
             xfailed += 1
         else:
             skipped += 1
-    data = json.loads((ROOT / report).read_text()) if target else None
+    data = json.loads(report.read_text()) if target else None
     return (passed, xfailed, failed, skipped), data
 
 
@@ -96,12 +105,22 @@ def coverage_row(name, outcomes, data):
 
 
 def main():
-    (ROOT / OUTPUT).mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if output.exists():
+        parser.error(f"output already exists: {output}")
+    output.mkdir(parents=True)
     with tempfile.TemporaryDirectory(prefix="structural-coverage-") as directory:
         temporary = Path(directory)
-        full, full_data = run("complete", BASELINE_TEST_FILES, temporary, "app")
-        rows = [coverage_row("Both applications · Complete suite", full, full_data)]
-        unexpected_failures = full[2]
+        full, full_data = run(output, "complete", BASELINE_TEST_FILES, temporary, "app")
+        refined, refined_data = run(output, "refined", REFINED_TEST_FILES, temporary, "app")
+        rows = [
+            coverage_row("Both applications · Complete suite", full, full_data),
+            coverage_row("Both applications · Refined complete suite", refined, refined_data),
+        ]
+        unexpected_failures = full[2] + refined[2]
         for application, test_prefix in (("quadratic", "quadratic"), ("date_converter", "date")):
             for suffix, technique in (
                 ("pairwise", "Pairwise"),
@@ -112,6 +131,7 @@ def main():
                 if suffix == "pairwise":
                     selection.extend(["-k", f"not {VERIFICATION}"])
                 outcomes, data = run(
+                    output,
                     f"{application}_{suffix}", selection, temporary, f"app.{application}"
                 )
                 unexpected_failures += outcomes[2]
@@ -119,6 +139,7 @@ def main():
                 rows.append(coverage_row(f"{label} · {technique}", outcomes, data))
 
         verification, _ = run(
+            output,
             "pairwise_verification",
             ["tests/test_quadratic_pairwise.py", "tests/test_date_pairwise.py", "-k", VERIFICATION],
             temporary,
@@ -127,11 +148,11 @@ def main():
     summary = [
         "# Source-based structural coverage",
         "",
-        "Repeat from the repository root with `.venv/bin/python scripts/run_structural_coverage.py`.",
+        "Repeat from the repository root with `.venv/bin/python scripts/run_structural_coverage.py --output results/coverage_repeat`.",
         "Each coverage run uses pytest-cov with branch measurement enabled and fresh coverage data.",
         "Statement and branch percentages use their respective counts. Combined coverage divides",
         "the sum of covered statements and branches by the sum of measurable statements and branches.",
-        "The full run includes expected-failure paths and both pairwise generation verification tests.",
+        "Both complete runs include expected-failure paths and both pairwise generation verification tests.",
         "Each technique run measures only its application module. Pairwise technique counts include",
         "generated application cases. The two generation verification tests also run independently.",
         "Negative branch endpoints denote exits from the scope starting at the corresponding line.",
@@ -149,7 +170,7 @@ def main():
         "| " + " | ".join(map(str, (sum(verification), *verification))) + " |",
         "",
     ]
-    (ROOT / OUTPUT / "summary.md").write_text("\n".join(summary))
+    (output / "summary.md").write_text("\n".join(summary))
     return int(bool(unexpected_failures or verification[2]))
 
 

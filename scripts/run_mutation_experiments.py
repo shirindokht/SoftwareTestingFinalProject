@@ -11,7 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from experiment_test_selection import BASELINE_TEST_FILES
+from experiment_test_selection import BASELINE_TEST_FILES, DATE_METAMORPHIC_FILE
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "results/source_based/mutation"
@@ -19,7 +19,7 @@ MODULES = ("date_converter", "quadratic")
 SELECTIONS = {
     "pairwise": ["tests/test_date_pairwise.py", "tests/test_quadratic_pairwise.py"],
     "category": ["tests/test_date_category.py", "tests/test_quadratic_category.py"],
-    "metamorphic": ["tests/test_date_metamorphic.py", "tests/test_quadratic_metamorphic.py"],
+    "metamorphic": [DATE_METAMORPHIC_FILE, "tests/test_quadratic_metamorphic.py"],
     "complete": BASELINE_TEST_FILES,
 }
 EXCLUDED = (
@@ -53,21 +53,29 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def experiment(workspace, name, selection):
-    raw = OUTPUT / name
+def experiment(workspace, name, selection, *, output=None, fixed_order=False):
+    raw = (OUTPUT if output is None else output) / name
     raw.mkdir(exist_ok=True)
     for directory in ("app", "tests"):
         shutil.copytree(ROOT / directory, workspace / directory, ignore=shutil.ignore_patterns("__pycache__"))
+    pytest_args = ["-k", FILTER]
+    plugin_config = ""
+    if fixed_order:
+        plugin = ROOT / "scripts/fixed_mutation_order.py"
+        shutil.copyfile(plugin, workspace / plugin.name)
+        pytest_args.extend(["-p", plugin.stem])
+        plugin_config = f'also_copy = {json.dumps([plugin.name])}\n'
     config = (
         '[tool.mutmut]\nsource_paths = ["app/"]\nmutate_only_covered_lines = false\n'
-        f'pytest_add_cli_args = {json.dumps(["-k", FILTER])}\n'
+        + plugin_config
+        + f'pytest_add_cli_args = {json.dumps(pytest_args)}\n'
         f'pytest_add_cli_args_test_selection = {json.dumps(selection)}\n'
     )
     (workspace / "pyproject.toml").write_text(config)
     (raw / "pyproject.toml").write_text(config)
 
     collected = invoke(
-        workspace, "pytest", "--collect-only", "-q", *selection, "-k", FILTER,
+        workspace, "pytest", "--collect-only", "-q", *selection, *pytest_args,
         log=raw / "selection.txt",
     )
     selected = set(NODEID.findall(collected))
@@ -101,7 +109,24 @@ def experiment(workspace, name, selection):
         if not keys or keys != sorted(key for key in statuses if key.startswith(f"app.{module}.")):
             raise RuntimeError(f"Mutant inventory mismatch for {module} in {name}")
         fingerprints[module] = {"generated_sha256": digest(generated), "ids": keys}
+    if fixed_order:
+        verify_fixed_order(workspace, raw, stats, statuses)
     return fingerprints, statuses, selected
+
+
+def verify_fixed_order(workspace, raw, stats, statuses):
+    files = (workspace / "mutants/fixed-order-audit").glob("*.json")
+    observed = {path.stem: json.loads(path.read_text()) for path in files}
+    associations = stats["tests_by_mangled_function_name"]
+    expected = {
+        mutant: sorted(associations[mutant.rsplit("__mutmut_", 1)[0]])
+        for mutant, status in statuses.items() if status != "no tests"
+    }
+    if not expected or observed != expected:
+        mismatches = sorted(key for key in observed.keys() | expected.keys()
+                            if observed.get(key) != expected.get(key))
+        raise RuntimeError(f"Unexpected per-mutant pytest collection order: {mismatches}")
+    (raw / "test-order.json").write_text(json.dumps(observed, sort_keys=True) + "\n")
 
 
 def write_summary(runs):
