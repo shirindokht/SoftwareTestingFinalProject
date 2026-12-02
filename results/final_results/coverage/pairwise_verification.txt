@@ -1,0 +1,4 @@
+$ .venv/bin/python -m pytest -q -r xXfEs tests/test_quadratic_pairwise.py tests/test_date_pairwise.py -k test_selected_parameter_pairs_are_covered
+
+..                                                                       [100%]
+2 passed, 25 deselected in 0.02s

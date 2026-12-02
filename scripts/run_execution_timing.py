@@ -1,8 +1,9 @@
-"""Measure end-to-end pytest wall time for the six baseline technique suites."""
+"""Measure end-to-end pytest wall time for technique and complete suites."""
 
 import argparse
 from collections import defaultdict
 import csv
+import json
 from importlib.metadata import version
 import os
 from pathlib import Path
@@ -14,9 +15,12 @@ import subprocess
 import sys
 import time
 
+from experiment_test_selection import (
+    BASELINE_TEST_FILES, DATE_METAMORPHIC_FILE, REFINED_TEST_FILES, verify_date_metamorphic,
+)
+from run_mutation_experiments import FILTER, NODEID
+
 ROOT = Path(__file__).resolve().parent.parent
-BASELINE = ROOT / "results/source_based/mutation"
-DEFAULT_OUTPUT = ROOT / "results/source_based/timing"
 TECHNIQUES = (
     ("pairwise", "Pairwise"),
     ("category", "Category-partition"),
@@ -26,11 +30,6 @@ APPLICATIONS = (("quadratic", "Quadratic"), ("date", "Date Converter"))
 WARMUPS = 5
 TRIALS = 30
 SEED = 465
-EXCLUSIONS = (
-    "not (test_selected_parameter_pairs_are_covered or "
-    "test_zero_constant_mathematical_roots or test_tiny_discriminant_mathematical_roots)"
-)
-NODEID = re.compile(r"^tests/.+::.+$", re.MULTILINE)
 
 
 def pytest_environment():
@@ -80,24 +79,37 @@ def environment_report():
     return "\n".join(lines) + "\n"
 
 
-def selections(env):
+def selections(env, mutation_results):
     commands = {}
     counts = {}
+    groups = []
     for prefix, application in APPLICATIONS:
         for suffix, technique in TECHNIQUES:
             source = f"tests/test_{prefix}_{suffix}.py"
-            command = [
-                sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                source, "-k", EXCLUSIONS,
-            ]
-            selected = set(NODEID.findall(checked_output(run(command + ["--collect-only"], env))))
-            baseline = (BASELINE / suffix / "selection.txt").read_text()
-            expected = {node for node in NODEID.findall(baseline) if node.startswith(source + "::")}
-            if not expected or selected != expected:
-                raise RuntimeError(f"Baseline selection mismatch for {source}: {selected ^ expected}")
-            key = (application, technique)
-            commands[key], counts[key] = command, len(selected)
-    return commands, counts
+            groups.append(((application, technique), (source,), suffix))
+    groups.extend([
+        (("Both", "Complete"), BASELINE_TEST_FILES, "complete-1"),
+        (("Both", "Refined complete"), REFINED_TEST_FILES, "refined"),
+    ])
+    observed = {}
+    for key, sources, mutation_run in groups:
+        command = [
+            sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+            *sources, "-k", FILTER,
+        ]
+        selected = set(NODEID.findall(checked_output(run(command + ["--collect-only"], env))))
+        if DATE_METAMORPHIC_FILE in sources:
+            verify_date_metamorphic(selected)
+        recorded = (mutation_results / mutation_run / "selection.txt").read_text()
+        expected = {
+            node for node in NODEID.findall(recorded)
+            if node.partition("::")[0] in sources
+        }
+        if not expected or selected != expected:
+            raise RuntimeError(f"Mutation selection mismatch for {key}: {selected ^ expected}")
+        commands[key], counts[key] = command, len(selected)
+        observed[" / ".join(key)] = sorted(selected)
+    return commands, counts, observed
 
 
 def measure(output, commands, counts, env):
@@ -119,7 +131,7 @@ def measure(output, commands, counts, env):
                         raise RuntimeError(f"Unexpected pytest outcome for {key}:\n{result_text}")
                     writer.writerow((phase, round_number, position, *key, counts[key], f"{elapsed:.9f}"))
                     if phase == "measured":
-                        samples[key].append(elapsed)
+                        samples[key].append(float(f"{elapsed:.9f}"))
     return samples
 
 
@@ -132,12 +144,11 @@ def write_summary(output, counts, samples):
         "test execution, reporting and exit. Application-only time was not measured.",
         "Mean per test divides the suite mean by its case count and includes shared overhead.",
         "",
-        "Each group used 5 warm-up runs and 30 measured runs. All six groups ran",
+        "Each group used 5 warm-up runs and 30 measured runs. All eight groups ran",
         "sequentially in a freshly shuffled order each round with seed 465. Warm-ups",
         "are in the CSV and excluded from all summary statistics. SD is the sample",
-        "standard deviation. Baseline test node IDs were checked before timing.",
-        "Expected failures, pairwise generation checks, direct tests, and refinement",
-        "tests were outside the timed selections.",
+        "standard deviation. Test node IDs were checked against the current mutation run before timing.",
+        "Expected failures and pairwise generation checks were excluded from every group.",
         "",
         "Pytest plugin autoloading and its cache provider were disabled for all runs.",
         "The benchmark used neither coverage nor mutation instrumentation.",
@@ -160,7 +171,7 @@ def write_summary(output, counts, samples):
         "Use a new output directory when repeating the experiment.",
         "",
         "```bash",
-        ".venv/bin/python scripts/run_execution_timing.py --output results/source_based/timing_repeat",
+        ".venv/bin/python scripts/run_execution_timing.py --mutation-results results/final_results/mutation --output results/timing_repeat",
         "```",
         "",
     ])
@@ -169,13 +180,15 @@ def write_summary(output, counts, samples):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--mutation-results", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f"output already exists: {args.output}. Choose a new directory with --output.")
     env = pytest_environment()
-    commands, counts = selections(env)
+    commands, counts, observed = selections(env, args.mutation_results)
     args.output.mkdir(parents=True)
+    (args.output / "selection.json").write_text(json.dumps(observed, indent=2) + "\n")
     (args.output / "environment.txt").write_text(environment_report())
     samples = measure(args.output, commands, counts, env)
     write_summary(args.output, counts, samples)

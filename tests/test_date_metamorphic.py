@@ -45,3 +45,22 @@ def test_gregorian_cycle_preserves_day_and_month(source):
     follow_up = f"{next_year:04d}{source[4:]}"
     original_result = convert_date(source)
     assert convert_date(follow_up) == f"{original_result[:6]}{next_year:04d}"
+
+
+@pytest.mark.parametrize(
+    "source, new_month",
+    [
+        pytest.param("2026-01-15", "12", id="january-to-december"),
+        pytest.param("2024-02-29", "03", id="leap-february-to-march"),
+        pytest.param("1900-02-28", "04", id="february-to-april"),
+    ],
+)
+def test_month_replacement_preserves_day_and_year(source, new_month):
+    follow_up = f"{source[:5]}{new_month}{source[7:]}"
+
+    original_result = convert_date(source)
+    follow_up_result = convert_date(follow_up)
+
+    expected = f"{original_result[:3]}{new_month}{original_result[5:]}"
+
+    assert follow_up_result == expected

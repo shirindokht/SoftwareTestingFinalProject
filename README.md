@@ -50,11 +50,7 @@ Measure code coverage:
 python -m pytest -q tests/ --cov=app --cov-branch --cov-report=term-missing
 ```
 
-Run mutation testing using the configuration in `pyproject.toml`:
-
-```bash
-python -m mutmut run
-```
+Use the fixed-order runner in [Reproducing the experiments](#reproducing-the-experiments) for mutation comparisons.
 
 ## Source-based quadratic solver
 
@@ -142,8 +138,10 @@ so the date suite uses ordinary regression assertions for them.
 The category-partition suite records its choices and constraints in the
 test module. Pairwise coverage is checked across the selected year,
 month, and day values, including combinations expected to be rejected.
-Metamorphic checks cover calendar day shifts and 400-year Gregorian
-cycles within the supported year range.
+The 13 metamorphic cases exercise three relations within the supported
+year range. Six verify calendar day shifts, four verify 400-year Gregorian
+cycles, and three replace the month with a valid month while preserving the
+day and year.
 
 ```bash
 java scripts/DateHelperReference.java 2000-02-29 1900-02-29 2026-04-31 2026-1-1 2026-01-01junk 10/10/2026 1970-01-01 1500-02-29 1582-10-10
@@ -152,50 +150,48 @@ java scripts/DateHelperReference.java 2000-02-29 1900-02-29 2026-04-31 2026-1-1 
 
 ## Results
 
-The [baseline structural coverage report](results/source_based/summary.md)
-records 100% statement and 100% branch coverage across the two applications.
-The [baseline mutation comparison](results/source_based/mutation/summary.md)
-reports each technique separately. The [refined complete suite](results/source_based/refinement/summary.md)
-had 125 passing tests and three expected failures. Its quadratic mutation
-score rose from 95/104 (91.35%) to 98/104 (94.23%). The date converter
-score was 27/27 (100%) in both complete mutation runs. Timeouts receive
-zero kill credit and stay in the denominator.
+The [final results](results/final_results/) contain the updated
+[coverage report](results/final_results/coverage/summary.md),
+[fixed-order mutation report](results/final_results/mutation/summary.md),
+and [timing report](results/final_results/timing/summary.md).
 
-### Final execution-time comparison
+| Suite | Coverage outcomes | Statement / branch coverage | Mutation and timing cases | Mutation score | Mean / median time (ms) |
+|---|---|---|---:|---:|---:|
+| Date Converter metamorphic | 13 passed | 66.67% / 50.00% | 13 | 15/27 (55.56%) | 194.184 / 194.071 |
+| Complete | 121 passed, 3 xfailed | 100% / 100% | 119 | 123/131 (93.89%) | 260.852 / 260.490 |
+| Refined complete | 128 passed, 3 xfailed | 100% / 100% | 126 | 127/131 (96.95%) | 263.497 / 262.576 |
 
-Each row summarizes 30 measured runs after five warm-ups. The six
-baseline technique selections ran sequentially in a reproducibly shuffled
-order using seed 465. Expected failures and pairwise generation checks
-were excluded. Coverage and mutation instrumentation were disabled.
+The mutation score divides kills by all generated mutants. All 131 statuses
+and each mutant's collected test order matched across three independent
+complete runs. The Date Converter score was 27/27 in both complete suites.
 
-| Application | Technique | Tests | Mean (ms) | Median (ms) | SD (ms) | Min (ms) | Max (ms) | Mean/test (ms) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Quadratic | Pairwise | 9 | 86.109 | 85.230 | 4.962 | 83.569 | 112.042 | 9.568 |
-| Quadratic | Category-partition | 19 | 87.279 | 87.142 | 0.961 | 85.926 | 89.740 | 4.594 |
-| Quadratic | Metamorphic | 20 | 86.910 | 86.718 | 0.918 | 84.912 | 89.389 | 4.345 |
-| Date Converter | Pairwise | 16 | 91.815 | 91.702 | 1.152 | 89.450 | 94.036 | 5.738 |
-| Date Converter | Category-partition | 27 | 93.408 | 93.315 | 1.105 | 91.368 | 95.614 | 3.460 |
-| Date Converter | Metamorphic | 10 | 89.217 | 89.093 | 1.031 | 87.123 | 90.845 | 8.922 |
+Timing used 30 measured pytest processes per group after five warm-ups.
+The values include startup, imports, collection, execution, and reporting.
+The six technique-suite means were roughly twice the historical means
+across both applications. These measurements do not isolate the runtime
+effect of the three added cases. The timing report includes all eight
+groups and links to the raw CSV and environment details.
 
-Times were measured with `time.perf_counter()` around a fresh pytest
-process on an Apple M4 MacBook Air with 16 GB RAM, macOS 26.5.2,
-CPython 3.13.5, pytest 9.1.1, and AllPairSpy 2.5.1. SD is the sample
-standard deviation. The measurements include process startup, imports,
-collection, test execution, reporting, and exit. Mean per test divides
-the suite mean by its case count and includes shared overhead.
-Application-only runtime was outside the experiment.
+## Reproducing the experiments
 
-See the [timing summary](results/source_based/timing/summary.md),
-[raw timing CSV](results/source_based/timing/raw_measurements.csv), and
-[environment details](results/source_based/timing/environment.txt).
-Run from the repository root and choose a new output directory for each repeat.
+From the repository root, choose a new output directory. Run the commands
+sequentially so mutation testing does not compete for CPU during timing.
 
 ```bash
-.venv/bin/python -m pytest -q -rx tests/
-.venv/bin/python scripts/run_execution_timing.py --output results/source_based/timing_repeat
+out=results/final_results_repeat
+.venv/bin/python scripts/run_structural_coverage.py --output "$out/coverage"
+.venv/bin/python scripts/run_fixed_order_mutation_experiments.py --output "$out/mutation"
+.venv/bin/python scripts/run_execution_timing.py --mutation-results "$out/mutation" --output "$out/timing"
+.venv/bin/python scripts/verify_final_results.py "$out"
 ```
 
-The previous [coverage](results/legacy/coverage_results.md),
-[mutation](results/legacy/mutation_results.md), and
-[execution-time results](results/legacy/execution_times.md) are archived
-in `results/legacy/`.
+The coverage runs retain the three expected failures and the two pairwise
+generation checks in the complete suites. Mutation and timing exclude
+those five cases. Timing checks its selected node IDs against the current
+mutation run. Mutmut 3.8.0 uses four workers, its original timeout defaults,
+and a pytest hook that sorts each mutant's selected tests by full node ID.
+
+Historical outputs are available in
+[the source-based results](results/source_based/summary.md),
+[the earlier fixed-order runs](results/fixed_order_mutation/README.md),
+and [the legacy results](results/legacy/).

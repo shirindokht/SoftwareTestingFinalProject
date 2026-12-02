@@ -1,0 +1,281 @@
+phase,round,position,application,technique,tests,elapsed_seconds
+warmup,1,1,Both,Refined complete,126,0.259371458
+warmup,1,2,Quadratic,Metamorphic,20,0.190512209
+warmup,1,3,Date Converter,Category-partition,27,0.198702792
+warmup,1,4,Both,Complete,119,0.257083708
+warmup,1,5,Date Converter,Metamorphic,13,0.193738500
+warmup,1,6,Quadratic,Pairwise,9,0.182601083
+warmup,1,7,Quadratic,Category-partition,19,0.186251209
+warmup,1,8,Date Converter,Pairwise,16,0.202301958
+warmup,2,1,Date Converter,Category-partition,27,0.203367041
+warmup,2,2,Date Converter,Metamorphic,13,0.195649417
+warmup,2,3,Both,Refined complete,126,0.265841166
+warmup,2,4,Date Converter,Pairwise,16,0.193854041
+warmup,2,5,Quadratic,Category-partition,19,0.189296084
+warmup,2,6,Quadratic,Metamorphic,20,0.190797834
+warmup,2,7,Quadratic,Pairwise,9,0.179178667
+warmup,2,8,Both,Complete,119,0.261177792
+warmup,3,1,Quadratic,Pairwise,9,0.187108917
+warmup,3,2,Quadratic,Category-partition,19,0.190826083
+warmup,3,3,Both,Refined complete,126,0.260828167
+warmup,3,4,Date Converter,Metamorphic,13,0.194913417
+warmup,3,5,Date Converter,Pairwise,16,0.192087750
+warmup,3,6,Both,Complete,119,0.255864250
+warmup,3,7,Date Converter,Category-partition,27,0.196723292
+warmup,3,8,Quadratic,Metamorphic,20,0.184910667
+warmup,4,1,Date Converter,Metamorphic,13,0.196063625
+warmup,4,2,Both,Refined complete,126,0.267161167
+warmup,4,3,Date Converter,Category-partition,27,0.206237417
+warmup,4,4,Both,Complete,119,0.263653584
+warmup,4,5,Date Converter,Pairwise,16,0.203010583
+warmup,4,6,Quadratic,Category-partition,19,0.189086125
+warmup,4,7,Quadratic,Metamorphic,20,0.186349959
+warmup,4,8,Quadratic,Pairwise,9,0.203535125
+warmup,5,1,Date Converter,Category-partition,27,0.207729458
+warmup,5,2,Both,Complete,119,0.259772000
+warmup,5,3,Quadratic,Metamorphic,20,0.179427583
+warmup,5,4,Quadratic,Category-partition,19,0.191520791
+warmup,5,5,Quadratic,Pairwise,9,0.188375041
+warmup,5,6,Date Converter,Pairwise,16,0.202888459
+warmup,5,7,Date Converter,Metamorphic,13,0.196757125
+warmup,5,8,Both,Refined complete,126,0.260658083
+measured,1,1,Quadratic,Metamorphic,20,0.190174792
+measured,1,2,Quadratic,Category-partition,19,0.188853125
+measured,1,3,Date Converter,Pairwise,16,0.199675750
+measured,1,4,Date Converter,Category-partition,27,0.207726334
+measured,1,5,Date Converter,Metamorphic,13,0.188399667
+measured,1,6,Quadratic,Pairwise,9,0.185336458
+measured,1,7,Both,Complete,119,0.261291583
+measured,1,8,Both,Refined complete,126,0.261740542
+measured,2,1,Date Converter,Pairwise,16,0.198846166
+measured,2,2,Both,Refined complete,126,0.292239416
+measured,2,3,Quadratic,Pairwise,9,0.181762875
+measured,2,4,Date Converter,Metamorphic,13,0.199326458
+measured,2,5,Quadratic,Category-partition,19,0.193766417
+measured,2,6,Date Converter,Category-partition,27,0.203385583
+measured,2,7,Both,Complete,119,0.266101000
+measured,2,8,Quadratic,Metamorphic,20,0.180577459
+measured,3,1,Date Converter,Category-partition,27,0.203842750
+measured,3,2,Date Converter,Pairwise,16,0.200079042
+measured,3,3,Quadratic,Pairwise,9,0.189796000
+measured,3,4,Both,Refined complete,126,0.265857667
+measured,3,5,Date Converter,Metamorphic,13,0.199569875
+measured,3,6,Quadratic,Category-partition,19,0.189452333
+measured,3,7,Quadratic,Metamorphic,20,0.190814833
+measured,3,8,Both,Complete,119,0.255581000
+measured,4,1,Both,Refined complete,126,0.252797250
+measured,4,2,Quadratic,Category-partition,19,0.188533417
+measured,4,3,Quadratic,Pairwise,9,0.190800167
+measured,4,4,Quadratic,Metamorphic,20,0.190059833
+measured,4,5,Date Converter,Pairwise,16,0.192348375
+measured,4,6,Date Converter,Category-partition,27,0.206228416
+measured,4,7,Date Converter,Metamorphic,13,0.197682958
+measured,4,8,Both,Complete,119,0.263967709
+measured,5,1,Quadratic,Pairwise,9,0.185979666
+measured,5,2,Date Converter,Pairwise,16,0.195979917
+measured,5,3,Date Converter,Metamorphic,13,0.191469959
+measured,5,4,Quadratic,Metamorphic,20,0.184181834
+measured,5,5,Both,Complete,119,0.260341542
+measured,5,6,Quadratic,Category-partition,19,0.191288542
+measured,5,7,Date Converter,Category-partition,27,0.206434208
+measured,5,8,Both,Refined complete,126,0.259336292
+measured,6,1,Quadratic,Metamorphic,20,0.183133625
+measured,6,2,Quadratic,Pairwise,9,0.183080208
+measured,6,3,Date Converter,Pairwise,16,0.202034459
+measured,6,4,Quadratic,Category-partition,19,0.193142125
+measured,6,5,Date Converter,Category-partition,27,0.204410958
+measured,6,6,Both,Refined complete,126,0.257109459
+measured,6,7,Date Converter,Metamorphic,13,0.198756833
+measured,6,8,Both,Complete,119,0.264436292
+measured,7,1,Date Converter,Pairwise,16,0.201355959
+measured,7,2,Date Converter,Category-partition,27,0.205409167
+measured,7,3,Quadratic,Category-partition,19,0.188550583
+measured,7,4,Date Converter,Metamorphic,13,0.193876459
+measured,7,5,Both,Refined complete,126,0.257908917
+measured,7,6,Quadratic,Metamorphic,20,0.185430458
+measured,7,7,Both,Complete,119,0.265850125
+measured,7,8,Quadratic,Pairwise,9,0.183831542
+measured,8,1,Quadratic,Pairwise,9,0.184527417
+measured,8,2,Date Converter,Category-partition,27,0.200894167
+measured,8,3,Both,Refined complete,126,0.287379542
+measured,8,4,Quadratic,Metamorphic,20,0.186757333
+measured,8,5,Both,Complete,119,0.258812292
+measured,8,6,Date Converter,Pairwise,16,0.198720959
+measured,8,7,Date Converter,Metamorphic,13,0.201692833
+measured,8,8,Quadratic,Category-partition,19,0.188467208
+measured,9,1,Date Converter,Metamorphic,13,0.188311042
+measured,9,2,Date Converter,Category-partition,27,0.194695042
+measured,9,3,Date Converter,Pairwise,16,0.202202291
+measured,9,4,Quadratic,Metamorphic,20,0.179438708
+measured,9,5,Both,Refined complete,126,0.263958833
+measured,9,6,Quadratic,Category-partition,19,0.197882750
+measured,9,7,Both,Complete,119,0.265462167
+measured,9,8,Quadratic,Pairwise,9,0.186038875
+measured,10,1,Both,Refined complete,126,0.259032959
+measured,10,2,Date Converter,Metamorphic,13,0.194261041
+measured,10,3,Quadratic,Pairwise,9,0.178900834
+measured,10,4,Quadratic,Category-partition,19,0.178680542
+measured,10,5,Quadratic,Metamorphic,20,0.192234541
+measured,10,6,Both,Complete,119,0.245453459
+measured,10,7,Date Converter,Pairwise,16,0.196684542
+measured,10,8,Date Converter,Category-partition,27,0.206272166
+measured,11,1,Quadratic,Pairwise,9,0.188044792
+measured,11,2,Date Converter,Category-partition,27,0.202073334
+measured,11,3,Date Converter,Metamorphic,13,0.192323209
+measured,11,4,Both,Refined complete,126,0.262662208
+measured,11,5,Both,Complete,119,0.254303667
+measured,11,6,Quadratic,Category-partition,19,0.181851667
+measured,11,7,Date Converter,Pairwise,16,0.204196125
+measured,11,8,Quadratic,Metamorphic,20,0.191242583
+measured,12,1,Both,Complete,119,0.262473834
+measured,12,2,Quadratic,Pairwise,9,0.189888417
+measured,12,3,Quadratic,Metamorphic,20,0.190532625
+measured,12,4,Date Converter,Category-partition,27,0.201605750
+measured,12,5,Quadratic,Category-partition,19,0.190183792
+measured,12,6,Both,Refined complete,126,0.264503334
+measured,12,7,Date Converter,Metamorphic,13,0.193880916
+measured,12,8,Date Converter,Pairwise,16,0.184898833
+measured,13,1,Quadratic,Pairwise,9,0.187078875
+measured,13,2,Quadratic,Category-partition,19,0.191246958
+measured,13,3,Date Converter,Category-partition,27,0.205607167
+measured,13,4,Date Converter,Pairwise,16,0.200226167
+measured,13,5,Both,Refined complete,126,0.265127583
+measured,13,6,Quadratic,Metamorphic,20,0.181647125
+measured,13,7,Date Converter,Metamorphic,13,0.193347208
+measured,13,8,Both,Complete,119,0.261084625
+measured,14,1,Both,Refined complete,126,0.260781541
+measured,14,2,Quadratic,Category-partition,19,0.184514959
+measured,14,3,Date Converter,Pairwise,16,0.201643125
+measured,14,4,Date Converter,Metamorphic,13,0.196875292
+measured,14,5,Date Converter,Category-partition,27,0.202480541
+measured,14,6,Both,Complete,119,0.264567166
+measured,14,7,Quadratic,Pairwise,9,0.187559000
+measured,14,8,Quadratic,Metamorphic,20,0.189993959
+measured,15,1,Date Converter,Category-partition,27,0.199418625
+measured,15,2,Quadratic,Metamorphic,20,0.184179333
+measured,15,3,Date Converter,Pairwise,16,0.198965417
+measured,15,4,Quadratic,Category-partition,19,0.182248916
+measured,15,5,Both,Complete,119,0.256706000
+measured,15,6,Both,Refined complete,126,0.261019833
+measured,15,7,Date Converter,Metamorphic,13,0.191959583
+measured,15,8,Quadratic,Pairwise,9,0.187262625
+measured,16,1,Date Converter,Pairwise,16,0.194600709
+measured,16,2,Quadratic,Metamorphic,20,0.187825333
+measured,16,3,Date Converter,Category-partition,27,0.200236625
+measured,16,4,Date Converter,Metamorphic,13,0.193599208
+measured,16,5,Quadratic,Category-partition,19,0.184765833
+measured,16,6,Quadratic,Pairwise,9,0.185978292
+measured,16,7,Both,Refined complete,126,0.264953708
+measured,16,8,Both,Complete,119,0.268035250
+measured,17,1,Date Converter,Metamorphic,13,0.198998833
+measured,17,2,Date Converter,Pairwise,16,0.203814125
+measured,17,3,Quadratic,Category-partition,19,0.188768792
+measured,17,4,Quadratic,Metamorphic,20,0.182474500
+measured,17,5,Date Converter,Category-partition,27,0.196847750
+measured,17,6,Both,Refined complete,126,0.262809375
+measured,17,7,Both,Complete,119,0.258521792
+measured,17,8,Quadratic,Pairwise,9,0.177685583
+measured,18,1,Quadratic,Pairwise,9,0.182997833
+measured,18,2,Quadratic,Category-partition,19,0.188834334
+measured,18,3,Date Converter,Category-partition,27,0.200172250
+measured,18,4,Quadratic,Metamorphic,20,0.181937959
+measured,18,5,Date Converter,Pairwise,16,0.192339291
+measured,18,6,Both,Refined complete,126,0.262490084
+measured,18,7,Date Converter,Metamorphic,13,0.181291708
+measured,18,8,Both,Complete,119,0.260638791
+measured,19,1,Quadratic,Pairwise,9,0.188654458
+measured,19,2,Both,Refined complete,126,0.262963375
+measured,19,3,Date Converter,Metamorphic,13,0.195217875
+measured,19,4,Both,Complete,119,0.261086500
+measured,19,5,Quadratic,Metamorphic,20,0.189061917
+measured,19,6,Quadratic,Category-partition,19,0.189636875
+measured,19,7,Date Converter,Category-partition,27,0.195123708
+measured,19,8,Date Converter,Pairwise,16,0.201867792
+measured,20,1,Both,Refined complete,126,0.266367250
+measured,20,2,Date Converter,Category-partition,27,0.200845458
+measured,20,3,Date Converter,Pairwise,16,0.199205958
+measured,20,4,Both,Complete,119,0.273791583
+measured,20,5,Quadratic,Pairwise,9,0.184487875
+measured,20,6,Quadratic,Metamorphic,20,0.193948417
+measured,20,7,Date Converter,Metamorphic,13,0.191619458
+measured,20,8,Quadratic,Category-partition,19,0.186816542
+measured,21,1,Quadratic,Pairwise,9,0.186815583
+measured,21,2,Date Converter,Category-partition,27,0.199291791
+measured,21,3,Quadratic,Category-partition,19,0.181862959
+measured,21,4,Both,Refined complete,126,0.260071000
+measured,21,5,Both,Complete,119,0.278516333
+measured,21,6,Quadratic,Metamorphic,20,0.186807625
+measured,21,7,Date Converter,Pairwise,16,0.199161792
+measured,21,8,Date Converter,Metamorphic,13,0.196584708
+measured,22,1,Both,Refined complete,126,0.263989625
+measured,22,2,Quadratic,Pairwise,9,0.187093625
+measured,22,3,Quadratic,Metamorphic,20,0.189149083
+measured,22,4,Both,Complete,119,0.257379250
+measured,22,5,Date Converter,Category-partition,27,0.199348125
+measured,22,6,Date Converter,Metamorphic,13,0.198826041
+measured,22,7,Quadratic,Category-partition,19,0.178852750
+measured,22,8,Date Converter,Pairwise,16,0.198350167
+measured,23,1,Date Converter,Metamorphic,13,0.190315584
+measured,23,2,Both,Complete,119,0.259108500
+measured,23,3,Both,Refined complete,126,0.261213334
+measured,23,4,Date Converter,Category-partition,27,0.193623917
+measured,23,5,Quadratic,Metamorphic,20,0.194252292
+measured,23,6,Quadratic,Category-partition,19,0.195678542
+measured,23,7,Quadratic,Pairwise,9,0.183485584
+measured,23,8,Date Converter,Pairwise,16,0.200683667
+measured,24,1,Quadratic,Category-partition,19,0.194232042
+measured,24,2,Date Converter,Metamorphic,13,0.197281875
+measured,24,3,Both,Refined complete,126,0.254597083
+measured,24,4,Date Converter,Pairwise,16,0.196329625
+measured,24,5,Quadratic,Pairwise,9,0.185913167
+measured,24,6,Quadratic,Metamorphic,20,0.187339667
+measured,24,7,Date Converter,Category-partition,27,0.201626417
+measured,24,8,Both,Complete,119,0.256344041
+measured,25,1,Quadratic,Metamorphic,20,0.191505250
+measured,25,2,Quadratic,Pairwise,9,0.187888000
+measured,25,3,Both,Complete,119,0.259102125
+measured,25,4,Date Converter,Category-partition,27,0.202902292
+measured,25,5,Quadratic,Category-partition,19,0.178278666
+measured,25,6,Date Converter,Pairwise,16,0.195962250
+measured,25,7,Both,Refined complete,126,0.257225084
+measured,25,8,Date Converter,Metamorphic,13,0.188811291
+measured,26,1,Date Converter,Pairwise,16,0.199661875
+measured,26,2,Quadratic,Metamorphic,20,0.192959708
+measured,26,3,Both,Refined complete,126,0.265105916
+measured,26,4,Both,Complete,119,0.259690833
+measured,26,5,Quadratic,Category-partition,19,0.191209292
+measured,26,6,Date Converter,Metamorphic,13,0.192442792
+measured,26,7,Date Converter,Category-partition,27,0.190929542
+measured,26,8,Quadratic,Pairwise,9,0.181592000
+measured,27,1,Quadratic,Pairwise,9,0.186375416
+measured,27,2,Quadratic,Metamorphic,20,0.186553416
+measured,27,3,Date Converter,Metamorphic,13,0.194616541
+measured,27,4,Both,Refined complete,126,0.261993459
+measured,27,5,Quadratic,Category-partition,19,0.186947541
+measured,27,6,Both,Complete,119,0.260728625
+measured,27,7,Date Converter,Pairwise,16,0.197491000
+measured,27,8,Date Converter,Category-partition,27,0.200105084
+measured,28,1,Quadratic,Category-partition,19,0.183586541
+measured,28,2,Quadratic,Metamorphic,20,0.182864333
+measured,28,3,Date Converter,Metamorphic,13,0.194839500
+measured,28,4,Both,Complete,119,0.256253542
+measured,28,5,Date Converter,Category-partition,27,0.199511875
+measured,28,6,Quadratic,Pairwise,9,0.190685375
+measured,28,7,Date Converter,Pairwise,16,0.203646708
+measured,28,8,Both,Refined complete,126,0.261527875
+measured,29,1,Date Converter,Category-partition,27,0.200909333
+measured,29,2,Date Converter,Metamorphic,13,0.193550125
+measured,29,3,Quadratic,Metamorphic,20,0.187266709
+measured,29,4,Quadratic,Pairwise,9,0.175913875
+measured,29,5,Quadratic,Category-partition,19,0.188082125
+measured,29,6,Date Converter,Pairwise,16,0.198657417
+measured,29,7,Both,Complete,119,0.253358167
+measured,29,8,Both,Refined complete,126,0.263352292
+measured,30,1,Quadratic,Metamorphic,20,0.188865083
+measured,30,2,Date Converter,Pairwise,16,0.200017750
+measured,30,3,Both,Refined complete,126,0.264803541
+measured,30,4,Both,Complete,119,0.256569792
+measured,30,5,Date Converter,Metamorphic,13,0.195789875
+measured,30,6,Quadratic,Pairwise,9,0.199096167
+measured,30,7,Date Converter,Category-partition,27,0.206593000
+measured,30,8,Quadratic,Category-partition,19,0.204191917
